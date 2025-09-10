@@ -1,0 +1,30 @@
+
+version: "3.9"
+services:
+  mongo:
+    image: mongo:7
+    container_name: prm-mongo
+    restart: unless-stopped
+    ports: ["27017:27017"]
+    volumes:
+      - ./docker-data/mongo:/data/db
+  backend:
+    build: ./backend
+    container_name: prm-backend
+    restart: unless-stopped
+    ports: ["4000:4000"]
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/prm_gamification
+      - JWT_SECRET=changemeinprod
+      - PORT=4000
+      - NODE_ENV=development
+    depends_on: [mongo]
+  frontend:
+    build: ./frontend
+    container_name: prm-frontend
+    restart: unless-stopped
+    ports: ["3000:3000"]
+    environment:
+      - REACT_APP_API_URL=http://localhost:4000/api
+      - CI=false
+    depends_on: [backend]
