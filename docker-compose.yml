@@ -2,14 +2,14 @@
 services:
   mongo:
     image: mongo:7
-    container_name: prm-mongo
+    container_name: prm-mongo-1
     restart: unless-stopped
     ports: ["27017:27017"]
     volumes:
       - ./docker-data/mongo:/data/db
   backend:
     build: ../backend
-    container_name: prm-backend
+    container_name: prm-backend-1
     restart: unless-stopped
     ports: ["4000:4000"]
     environment:
@@ -20,7 +20,7 @@ services:
     depends_on: [mongo]
   frontend:
     build: ../frontend
-    container_name: prm-frontend
+    container_name: prm-frontend-1
     restart: unless-stopped
     ports: ["3000:3000"]
     environment:
